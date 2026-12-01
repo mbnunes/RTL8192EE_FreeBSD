@@ -20,20 +20,32 @@ Because it registers as an independent PCI driver (`rtwn_92ee`) claiming only `1
 ## Dependencies
 
 ### Build Dependencies (GhostBSD / FreeBSD 15)
-1. **FreeBSD 15 / GhostBSD kernel source tree** matching your running kernel in `/usr/src/sys` (specifically `sys/dev/rtwn/`, `sys/conf/`, and `share/mk/bsd.kmod.mk`).
-2. **Base system toolchain** (`cc` / `clang`, `make`, `ld`, `awk`).
+Unlike vanilla FreeBSD, **GhostBSD does not pre-install `make`, `clang`, `ld`, development headers, or `/usr/src` by default**. You must install the base development toolchain and kernel source tree before building.
 
-Install the kernel sources on GhostBSD:
+#### On GhostBSD (PkgBase)
 ```sh
-# Check if kernel sources are already present
-ls /usr/src/sys/dev/rtwn
+# 1. Install the base development toolchain (clang, lld, bmake/make, headers, utilities)
+sudo pkg install -y -g 'GhostBSD*-dev'
 
-# On GhostBSD (package-based base):
-sudo pkg install -y GhostBSD-src
+# 2. Install the kernel source tree (/usr/src/sys)
+# (Depending on your GhostBSD release/repo, the package is named GhostBSD-src or src)
+sudo pkg install -y GhostBSD-src || sudo pkg install -y src
 
-# Or on vanilla FreeBSD 15:
-# sudo pkg install -y git
-# sudo git clone --depth 1 -b stable/15 https://git.freebsd.org/src.git /usr/src
+# 3. If make/clang/lld are still missing on a minimal install, install them explicitly:
+sudo pkg install -y GhostBSD-bmake GhostBSD-clang GhostBSD-lld
+```
+
+Verify that all required build tools and kernel sources are present:
+```sh
+which cc make ld awk
+ls /usr/src/sys/dev/rtwn/if_rtwnvar.h /usr/share/mk/bsd.kmod.mk
+```
+
+#### On Vanilla FreeBSD 15
+`cc`, `make`, `ld`, and `awk` are part of the base system. If `/usr/src/sys` is not installed:
+```sh
+sudo pkg install -y git
+sudo git clone --depth 1 -b stable/15 https://git.freebsd.org/src.git /usr/src
 ```
 
 ### Runtime Kernel Module Dependencies
