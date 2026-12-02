@@ -598,7 +598,7 @@ r92ee_attach_chip(struct r92ee_pci_softc *pc)
 	/* RTL8192EE chip callbacks (reusing rtwn.ko r92e/r12a/r88e/r92c symbols). */
 	sc->sc_flags			= RTWN_FLAG_EXT_HDR;
 	sc->sc_start_xfers		= r92ee_start_xfers;
-	sc->sc_set_chan			= r92e_set_chan;
+	sc->sc_set_chan			= r92ee_set_chan;
 	sc->sc_fill_tx_desc		= r12a_fill_tx_desc;
 	sc->sc_fill_tx_desc_raw		= r12a_fill_tx_desc_raw;
 	sc->sc_fill_tx_desc_null	= r12a_fill_tx_desc_null;
@@ -613,10 +613,10 @@ r92ee_attach_chip(struct r92ee_pci_softc *pc)
 	sc->sc_handle_tx_report2	= rtwn_nop_softc_uint8_int;
 	sc->sc_handle_c2h_report	= r92e_handle_c2h_report;
 	sc->sc_check_frame		= rtwn_nop_int_softc_mbuf;
-	sc->sc_rf_read			= r92e_rf_read;
-	sc->sc_rf_write			= r92e_rf_write;
+	sc->sc_rf_read			= r92ee_rf_read;
+	sc->sc_rf_write			= r92ee_rf_write;
 	sc->sc_check_condition		= r92c_check_condition;
-	sc->sc_efuse_postread		= rtwn_nop_softc;
+	sc->sc_efuse_postread		= r92ee_efuse_postread;
 	sc->sc_parse_rom		= r92ee_parse_rom;
 	sc->sc_set_led			= r92e_set_led;
 	sc->sc_power_on			= r92ee_power_on;
@@ -625,10 +625,10 @@ r92ee_attach_chip(struct r92ee_pci_softc *pc)
 	sc->sc_fw_reset			= r92e_fw_reset;
 	sc->sc_fw_download_enable	= r12a_fw_download_enable;
 #endif
-	sc->sc_llt_init			= r92e_llt_init;
+	sc->sc_llt_init			= rtwn_nop_int_softc;
 	sc->sc_set_page_size		= r92ee_set_page_size;
 	sc->sc_lc_calib			= r92c_lc_calib;
-	sc->sc_iq_calib			= rtwn_nop_softc;
+	sc->sc_iq_calib			= r92ee_iq_calib;
 	sc->sc_read_chipid_vendor	= rtwn_nop_softc_uint32;
 	sc->sc_adj_devcaps		= rtwn_nop_softc;
 	sc->sc_vap_preattach		= rtwn_nop_softc_vap;
@@ -655,10 +655,10 @@ r92ee_attach_chip(struct r92ee_pci_softc *pc)
 	sc->sc_init_intr		= r92ee_init_intr;
 	sc->sc_init_edca		= r92ee_init_edca;
 	sc->sc_init_bb			= r92ee_init_bb;
-	sc->sc_init_rf			= r92e_init_rf;
+	sc->sc_init_rf			= r92ee_init_rf;
 	sc->sc_init_antsel		= rtwn_nop_softc;
 	sc->sc_post_init		= r92ee_post_init;
-	sc->sc_init_bcnq1_boundary	= rtwn_nop_int_softc;
+	sc->sc_init_bcnq1_boundary	= r92ee_init_bcnq1_boundary;
 	sc->sc_set_tx_power		= r92e_set_tx_power;
 
 	sc->mac_prog			= &rtl8192eu_mac[0];

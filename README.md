@@ -28,8 +28,8 @@ Unlike vanilla FreeBSD, **GhostBSD does not pre-install `make`, `clang`, `ld`, d
 sudo pkg install -y -g 'GhostBSD*-dev'
 
 # 2. Install the kernel source tree (/usr/src/sys)
-# (Depending on your GhostBSD release/repo, the package is named GhostBSD-src or src)
-sudo pkg install -y GhostBSD-src || sudo pkg install -y src
+# On GhostBSD 26 / FreeBSD 15 PkgBase, userland (GhostBSD-src) and kernel (GhostBSD-src-sys) sources are separate packages:
+sudo pkg install -y GhostBSD-src-sys
 
 # 3. If make/clang/lld are still missing on a minimal install, install them explicitly:
 sudo pkg install -y GhostBSD-bmake GhostBSD-clang GhostBSD-lld

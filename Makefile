@@ -4,7 +4,7 @@
 SYSDIR?=	/usr/src/sys
 
 KMOD=		if_rtwn_rtl8192ee
-SRCS=		r92ee_attach.c r92ee_init.c r92ee_tx.c r92ee_rx.c \
+SRCS=		r92ee_attach.c r92ee_init.c r92ee_calib.c r92ee_tx.c r92ee_rx.c \
 		r92ee.h r92ee_reg.h r92ee_desc.h r92ee_var.h \
 		device_if.h bus_if.h pci_if.h \
 		opt_bus.h opt_rtwn.h opt_wlan.h

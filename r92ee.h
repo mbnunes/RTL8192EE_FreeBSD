@@ -11,6 +11,7 @@
 struct rtwn_softc;
 struct r92ee_pci_softc;
 struct r92ee_rx_bd;
+struct ieee80211_channel;
 struct ieee80211_node;
 struct mbuf;
 
@@ -34,14 +35,24 @@ void		r92ee_dma_map_addr(void *, bus_dma_segment_t *, int, int);
 /* r92ee_init.c */
 int		r92ee_power_on(struct rtwn_softc *);
 void		r92ee_power_off(struct rtwn_softc *);
+uint32_t	r92ee_rf_read(struct rtwn_softc *, int, uint8_t);
+void		r92ee_rf_write(struct rtwn_softc *, int, uint8_t, uint32_t);
 void		r92ee_init_bb(struct rtwn_softc *);
+void		r92ee_init_rf(struct rtwn_softc *);
 void		r92ee_init_intr(struct rtwn_softc *);
 void		r92ee_init_edca(struct rtwn_softc *);
 void		r92ee_init_ampdu(struct rtwn_softc *);
 void		r92ee_post_init(struct rtwn_softc *);
+void		r92ee_efuse_postread(struct rtwn_softc *);
 void		r92ee_parse_rom(struct rtwn_softc *, uint8_t *);
 void		r92ee_set_desc_addr(struct rtwn_softc *);
 int		r92ee_set_page_size(struct rtwn_softc *);
+int		r92ee_init_bcnq1_boundary(struct rtwn_softc *);
+void		r92ee_set_chan(struct rtwn_softc *,
+		    struct ieee80211_channel *);
+
+/* r92ee_calib.c */
+void		r92ee_iq_calib(struct rtwn_softc *);
 
 /* r92ee_tx.c */
 uint16_t	r92ee_txbd_idx_reg(int);

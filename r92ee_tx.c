@@ -115,6 +115,42 @@ r92ee_map_wme_to_qid(struct mbuf *m, uint8_t type)
 	}
 }
 
+static uint32_t
+r92ee_fixup_qsel(uint32_t txdw1, int qid)
+{
+	uint8_t qsel;
+
+	qsel = MS(txdw1, R12A_TXDW1_QSEL);
+	switch (qid) {
+	case R92EE_BK_QUEUE:
+		if (qsel != 0x01 && qsel != 0x02)
+			qsel = 0x02;
+		break;
+	case R92EE_BE_QUEUE:
+		if (qsel != 0x00 && qsel != 0x03)
+			qsel = 0x00;
+		break;
+	case R92EE_VI_QUEUE:
+		if (qsel != 0x04 && qsel != 0x05)
+			qsel = 0x05;
+		break;
+	case R92EE_VO_QUEUE:
+		if (qsel != 0x06 && qsel != 0x07)
+			qsel = 0x07;
+		break;
+	case R92EE_MGNT_QUEUE:
+		qsel = R12A_TXDW1_QSEL_MGNT;
+		break;
+	case R92EE_HIGH_QUEUE:
+		qsel = 0x11;
+		break;
+	default:
+		break;
+	}
+
+	return (RW(txdw1, R12A_TXDW1_QSEL, qsel));
+}
+
 static void
 r92ee_fill_tx_bd(struct r92ee_tx_bd *bd, bus_addr_t desc_paddr,
     bus_addr_t pkt_paddr, uint32_t pkt_len, int is_beacon)
@@ -218,12 +254,24 @@ r92ee_tx_start_frame(struct rtwn_softc *sc, struct ieee80211_node *ni,
 	txd->offset = R92EE_TX_DESC_LEN;
 	txd->txdsum = htole16(m->m_pkthdr.len);	/* DWORD 7: tx_buffer_size */
 	txd->flags0 &= ~RTWN_FLAGS0_OWN;
+	/*
+	 * Ensure TX_DESC QSEL always matches the PCIe TXBD ring (qid).
+	 * In FreeBSD net80211, EAPOL non-QoS frames have M_WME_GETAC == VO
+	 * while r12a_fill_tx_desc() sets QSEL = 0 (BE), and broadcast data
+	 * frames (ARP/DHCP) get QSEL = MGNT while mapped to BEQ. On RTL8192EE
+	 * New TRX Flow, a TXBD ring / QSEL mismatch stalls TXDMA.
+	 */
+	txd->txdw1 = htole32(r92ee_fixup_qsel(le32toh(txd->txdw1), qid));
+	((uint32_t *)txd)[10] = htole32((uint32_t)segs[0].ds_addr);
 
 	/* Populate 64-byte TXBD pointing to TX_DESC (seg 0) and payload (seg 1). */
 	bd = &ring->bd[cur];
 	desc_paddr = ring->desc_paddr + cur * R92EE_TX_DESC_STRIDE;
 	r92ee_fill_tx_bd(bd, desc_paddr, segs[0].ds_addr, m->m_pkthdr.len, 0);
 
+	RTWN_DPRINTF(sc, RTWN_DEBUG_XMIT,
+	    "%s: qid %d, cur %u, queued %d, len %d\n",
+	    __func__, qid, cur, ring->queued, m->m_pkthdr.len);
 	rtwn_dump_tx_desc(sc, txd);
 
 	bus_dmamap_sync(ring->data_dmat, data->map, BUS_DMASYNC_PREWRITE);

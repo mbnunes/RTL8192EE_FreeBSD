@@ -88,6 +88,11 @@ struct r92ee_pci_softc {
 
 	uint16_t		pc_qmap;
 	uint32_t		tcr;
+
+	uint8_t			pa_setting;	/* Physical EFUSE 0x1FA */
+	uint8_t			board_type;	/* EFUSE 0xC1[7:5] */
+	uint8_t			iqk_initialized;
+	uint32_t		iqk_bb_backup[9];
 };
 
 #define R92EE_PCI_SOFTC(sc)	((struct r92ee_pci_softc *)(sc))
