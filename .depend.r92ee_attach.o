@@ -1,0 +1,137 @@
+r92ee_attach.o: r92ee_attach.c \
+  /home/mnunes/RTL8192EE_FreeBSD/opt_global.h /usr/src/sys/sys/cdefs.h \
+  /usr/src/sys/sys/_visible.h opt_wlan.h /usr/src/sys/sys/param.h \
+  /usr/src/sys/sys/_null.h /usr/src/sys/sys/_param.h \
+  /usr/src/sys/sys/types.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/endian.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/endian.h /usr/src/sys/sys/_types.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/_types.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/_types.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/_limits.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/_limits.h \
+  /usr/src/sys/sys/_endian.h /usr/src/sys/sys/_pthreadtypes.h \
+  /usr/src/sys/sys/_stdint.h /usr/src/sys/sys/bitcount.h \
+  /usr/src/sys/sys/select.h /usr/src/sys/sys/_sigset.h \
+  /usr/src/sys/sys/_timeval.h /usr/src/sys/sys/timespec.h \
+  /usr/src/sys/sys/_timespec.h /usr/src/sys/sys/syslimits.h \
+  /usr/src/sys/sys/errno.h /usr/src/sys/sys/time.h \
+  /usr/src/sys/sys/_clock_id.h /usr/src/sys/sys/priority.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/param.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/_align.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/_align.h /usr/src/sys/sys/sysctl.h \
+  /usr/src/sys/sys/kassert.h /usr/src/sys/sys/queue.h \
+  /usr/src/sys/sys/tree.h /usr/src/sys/sys/linker_set.h \
+  /usr/src/sys/sys/lock.h /usr/src/sys/sys/_lock.h \
+  /usr/src/sys/sys/ktr_class.h /usr/src/sys/sys/mutex.h \
+  /usr/src/sys/sys/_mutex.h /usr/src/sys/sys/pcpu.h \
+  /usr/src/sys/sys/_cpuset.h /usr/src/sys/sys/_bitset.h \
+  /usr/src/sys/sys/_sx.h /usr/src/sys/sys/_rmlock.h \
+  /usr/src/sys/sys/resource.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/pcpu.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/_pmap.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/segments.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/segments.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/tss.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/pcpu_aux.h \
+  /usr/src/sys/sys/lock_profile.h /usr/src/sys/sys/lockstat.h \
+  /usr/src/sys/sys/sdt.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/sdt_machdep.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/atomic.h \
+  /usr/src/sys/sys/atomic_common.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/cpufunc.h \
+  /usr/src/sys/sys/mbuf.h /usr/src/sys/sys/systm.h \
+  /usr/src/sys/sys/callout.h /usr/src/sys/sys/_callout.h \
+  /usr/src/sys/sys/stdint.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/_stdint.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/_stdint.h \
+  /usr/src/sys/sys/kpilite.h /usr/src/sys/sys/libkern.h \
+  /usr/src/sys/sys/refcount.h /usr/src/sys/vm/uma.h \
+  /usr/src/sys/sys/malloc.h /usr/src/sys/sys/_smr.h \
+  /usr/src/sys/vm/uma_align_mask.h /usr/src/sys/sys/kernel.h \
+  /usr/src/sys/sys/tslog.h /usr/src/sys/sys/socket.h \
+  /usr/src/sys/sys/_iovec.h /usr/src/sys/sys/_sockaddr_storage.h \
+  /usr/src/sys/sys/module.h /usr/src/sys/sys/bus.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/_bus.h \
+  /usr/src/sys/sys/_bus_dma.h /usr/src/sys/sys/ioccom.h \
+  /usr/src/sys/sys/_eventhandler.h /usr/src/sys/sys/kobj.h \
+  /usr/src/sys/sys/devctl.h /home/mnunes/RTL8192EE_FreeBSD/device_if.h \
+  /home/mnunes/RTL8192EE_FreeBSD/bus_if.h /usr/src/sys/sys/endian.h \
+  /usr/src/sys/sys/linker.h /home/mnunes/RTL8192EE_FreeBSD/machine/elf.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/elf.h /usr/src/sys/sys/elf32.h \
+  /usr/src/sys/sys/elf_common.h /usr/src/sys/sys/elf64.h \
+  /usr/src/sys/sys/elf_generic.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/bus.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/bus.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/bus_dma.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/bus_dma.h \
+  /usr/src/sys/sys/bus_dma.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/busdma_impl.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/resource.h \
+  /usr/src/sys/sys/rman.h /usr/src/sys/dev/pci/pcireg.h \
+  /usr/src/sys/dev/pci/pcivar.h /home/mnunes/RTL8192EE_FreeBSD/pci_if.h \
+  /usr/src/sys/net/if.h /usr/src/sys/net/ethernet.h \
+  /usr/src/sys/net/if_media.h /usr/src/sys/net80211/ieee80211_var.h \
+  /usr/src/sys/net80211/ieee80211_freebsd.h /usr/src/sys/sys/counter.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/counter.h \
+  /usr/src/sys/sys/rwlock.h /usr/src/sys/sys/_rwlock.h \
+  /usr/src/sys/sys/taskqueue.h /usr/src/sys/sys/_task.h \
+  /usr/src/sys/net/debugnet.h /usr/src/sys/netinet/in.h \
+  /usr/src/sys/net/vnet.h /usr/src/sys/sys/proc.h \
+  /usr/src/sys/sys/event.h /usr/src/sys/sys/abi_types.h \
+  /usr/src/sys/sys/_exterr.h /usr/src/sys/sys/condvar.h \
+  /usr/src/sys/sys/osd.h /usr/src/sys/sys/rtprio.h \
+  /usr/src/sys/sys/sigio.h /usr/src/sys/sys/signal.h \
+  /usr/src/sys/sys/_sigaltstack.h /usr/src/sys/sys/_sigval.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/signal.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/signal.h \
+  /usr/src/sys/sys/signalvar.h /usr/src/sys/sys/ucontext.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/ucontext.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/ucontext.h \
+  /usr/src/sys/sys/_ucontext.h /usr/src/sys/sys/ucred.h \
+  /usr/src/sys/bsm/audit.h /usr/src/sys/sys/_domainset.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/proc.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/pcb.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/fpu.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/fpu.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/cpu.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/psl.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/psl.h \
+  /home/mnunes/RTL8192EE_FreeBSD/machine/frame.h \
+  /home/mnunes/RTL8192EE_FreeBSD/x86/frame.h /usr/src/sys/sys/sx.h \
+  /usr/src/sys/sys/eventhandler.h /usr/src/sys/sys/ktr.h \
+  /usr/src/sys/netinet6/in6.h /usr/src/sys/net80211/_ieee80211.h \
+  /usr/src/sys/net80211/ieee80211.h \
+  /usr/src/sys/net80211/ieee80211_ageq.h \
+  /usr/src/sys/net80211/ieee80211_crypto.h \
+  /usr/src/sys/net80211/ieee80211_dfs.h \
+  /usr/src/sys/net80211/ieee80211_ioctl.h \
+  /usr/src/sys/net80211/ieee80211_phy.h \
+  /usr/src/sys/net80211/ieee80211_power.h \
+  /usr/src/sys/net80211/ieee80211_node.h \
+  /usr/src/sys/net80211/ieee80211_ht.h \
+  /usr/src/sys/net80211/ieee80211_proto.h \
+  /usr/src/sys/net80211/ieee80211_radiotap.h \
+  /usr/src/sys/net80211/ieee80211_scan.h \
+  /usr/src/sys/dev/rtwn/if_rtwnreg.h /usr/src/sys/dev/rtwn/if_rtwnvar.h \
+  /home/mnunes/RTL8192EE_FreeBSD/opt_rtwn.h \
+  /usr/src/sys/dev/rtwn/if_rtwn_nop.h \
+  /usr/src/sys/dev/rtwn/if_rtwn_debug.h \
+  /usr/src/sys/dev/rtwn/rtl8192c/r92c.h \
+  /usr/src/sys/dev/rtwn/if_rtwn_ridx.h \
+  /usr/src/sys/dev/rtwn/rtl8188e/r88e.h \
+  /usr/src/sys/dev/rtwn/rtl8192e/r92e.h \
+  /usr/src/sys/dev/rtwn/rtl8192e/r92e_priv.h \
+  /usr/src/sys/dev/rtwn/rtl8192e/r92e_reg.h \
+  /usr/src/sys/dev/rtwn/rtl8188e/r88e_reg.h \
+  /usr/src/sys/dev/rtwn/rtl8192c/r92c_reg.h \
+  /usr/src/sys/dev/rtwn/rtl8812a/r12a_reg.h \
+  /usr/src/sys/dev/rtwn/rtl8192e/r92e_var.h \
+  /usr/src/sys/dev/rtwn/rtl8192e/r92e_rom_defs.h \
+  /usr/src/sys/dev/rtwn/rtl8192c/r92c_rom_defs.h \
+  /usr/src/sys/dev/rtwn/rtl8812a/r12a.h \
+  /usr/src/sys/dev/rtwn/rtl8812a/usb/r12au_tx_desc.h \
+  /usr/src/sys/dev/rtwn/rtl8812a/r12a_tx_desc.h \
+  /usr/src/sys/dev/rtwn/rtl8821a/r21a.h \
+  /usr/src/sys/dev/rtwn/rtl8821a/r21a_reg.h r92ee.h r92ee_reg.h \
+  /usr/src/sys/dev/rtwn/rtl8192c/pci/r92ce_reg.h r92ee_desc.h \
+  r92ee_var.h
