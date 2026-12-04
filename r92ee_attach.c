@@ -899,14 +899,14 @@ static device_method_t r92ee_pci_methods[] = {
 };
 
 static driver_t r92ee_pci_driver = {
-	"rtwn_92ee",
+	"rtwn92ee",
 	r92ee_pci_methods,
 	sizeof(struct r92ee_pci_softc)
 };
 
 DRIVER_MODULE(if_rtwn_rtl8192ee, pci, r92ee_pci_driver, NULL, NULL);
 MODULE_VERSION(if_rtwn_rtl8192ee, 1);
-MODULE_PNP_INFO("U16:vendor;U16:device;D:#", pci, rtwn_92ee,
+MODULE_PNP_INFO("U16:vendor;U16:device;D:#", pci, rtwn92ee,
     r92ee_pci_ident_table, nitems(r92ee_pci_ident_table));
 MODULE_DEPEND(if_rtwn_rtl8192ee, pci, 1, 1, 1);
 MODULE_DEPEND(if_rtwn_rtl8192ee, wlan, 1, 1, 1);

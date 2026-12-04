@@ -13,7 +13,7 @@ This driver implements the **RTL8192EE New TRX Flow** natively for `rtwn(4)`:
 - **PCIe EFUSE MAC address offset** (`0xD0`, instead of USB `0xD7`);
 - **Hardware quirks** from Linux `rtl8192ee` (RF Path A `0xB1 = 0x54418` RX sensitivity fix and `REG_SYS_SWR_CTRL1/2` LDPC RX hang fix).
 
-Because it registers as an independent PCI driver (`rtwn_92ee`) claiming only `10ec:818b`, it does **not** conflict with GhostBSD's stock `if_rtwn_pci.ko` and requires **no kernel rebuild**.
+Because it registers as an independent PCI driver (`rtwn92ee`) claiming only `10ec:818b`, it does **not** conflict with GhostBSD's stock `if_rtwn_pci.ko` and requires **no kernel rebuild**.
 
 ---
 
@@ -116,13 +116,13 @@ dmesg | tail -n 30
 
 You should see:
 ```text
-rtwn_92ee0: <Realtek RTL8192EE PCIe Wireless Network Adapter> ...
+rtwn92ee0: <Realtek RTL8192EE PCIe Wireless Network Adapter> ...
 ```
 
 Create a `wlan0` interface and scan for networks:
 
 ```sh
-sudo ifconfig wlan0 create wlandev rtwn_92ee0
+sudo ifconfig wlan0 create wlandev rtwn92ee0
 sudo ifconfig wlan0 up
 sudo ifconfig wlan0 list scan
 ```
@@ -148,9 +148,11 @@ if_rtwn_rtl8192ee_load="YES"
 Configure the wireless interface in `/etc/rc.conf`:
 
 ```sh
-wlans_rtwn_92ee0="wlan0"
+wlans_rtwn92ee0="wlan0"
 ifconfig_wlan0="WPA DHCP"
 ```
+
+On vanilla FreeBSD (without GhostBSD's NetworkMgr), also add your Wi-Fi network credentials to `/etc/wpa_supplicant.conf`. Then reboot or run `sudo service netif restart`.
 
 ---
 
@@ -163,7 +165,7 @@ ifconfig_wlan0="WPA DHCP"
 - **Enable driver debug logging** (the module is compiled with `RTWN_DEBUG=1`):
   ```sh
   # Bitmask: 0x01=XMIT, 0x02=RECV, 0x04=STATE, 0x08=INTR, 0x10=RESET
-  sudo sysctl dev.rtwn_92ee.0.debug=0x1f
+  sudo sysctl dev.rtwn92ee.0.debug=0x1f
   dmesg | grep -i rtwn
   ```
 - **Unload the module to rebuild/retest:**
